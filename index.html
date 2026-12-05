@@ -11,6 +11,7 @@
     <title>红岩铸魂-3D文创季</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="exhibition.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=DM+Mono:wght@400&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" rel="stylesheet" />
@@ -52,6 +53,10 @@
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
+        <picture class="hero-backdrop" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/images/hongyan-panorama-mobile.webp" />
+          <img src="assets/images/hongyan-panorama.webp" width="1672" height="941" alt="" fetchpriority="high" />
+        </picture>
         <div class="hero-copy">
           <p class="eyebrow"><span>CHONGQING · 2026</span><i></i> 红岩精神 · 数字新生</p>
           <h1 id="hero-title">红岩铸魂<br /><em class="hero-title-ending">让信仰，有形。</em></h1>
@@ -77,10 +82,35 @@
       </section>
 
       <div id="app">
-        <section class="intro-strip" id="about">
-          <span class="strip-index">展览手记&nbsp; / &nbsp;01</span>
-          <p>红岩，是一方精神的坐标。<br class="mobile-break" />而今天，故事由年轻的创作者继续书写。</p>
-          <span class="strip-aside">在作品里，遇见真实</span>
+        <section class="intro-strip" id="about" aria-labelledby="about-title">
+          <div class="intro-copy">
+            <span class="strip-index">展览手记</span>
+            <h2 id="about-title">红岩精神与青年创作</h2>
+            <p>红岩，是一方精神的坐标。<br class="mobile-break" />而今天，故事由年轻的创作者继续书写。</p>
+            <span class="strip-aside">在作品里，遇见真实</span>
+          </div>
+          <img class="intro-image" src="assets/images/hongyan-figures.webp" width="670" height="559" loading="lazy" decoding="async" alt="红岩主题群像与重庆山城的艺术合成画面" />
+        </section>
+
+        <section class="track-section" id="tracks" aria-labelledby="tracks-title">
+          <h2 id="tracks-title">文创赛道</h2>
+          <div class="track-grid">
+            <a class="track-link text-link" href="#works" data-category="山城有形">
+              <img src="assets/images/hongyan-bridge.webp" width="720" height="397" loading="lazy" decoding="async" alt="" />
+              <span class="track-copy"><strong>山城有形</strong><span>重庆城市精神文创</span></span>
+              <span class="track-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="track-link text-link" href="#works" data-category="匠心工商">
+              <img src="assets/images/hongyan-craft.webp" width="356" height="184" loading="lazy" decoding="async" alt="" />
+              <span class="track-copy"><strong>匠心工商</strong><span>工匠精神与校园文创</span></span>
+              <span class="track-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="track-link text-link" href="#works" data-category="融创共生">
+              <img src="assets/images/hongyan-spirit.webp" width="640" height="344" loading="lazy" decoding="async" alt="" />
+              <span class="track-copy"><strong>融创共生</strong><span>精神融合文创</span></span>
+              <span class="track-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </section>
 
         <section class="works-section" id="works">

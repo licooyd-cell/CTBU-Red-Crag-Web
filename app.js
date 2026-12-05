@@ -280,7 +280,10 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
   };
 
   const renderFilters = () => {
-    filters.innerHTML = categories
+    const visibleCategories = categories.includes(selectedCategory)
+      ? categories
+      : [...categories, selectedCategory];
+    filters.innerHTML = visibleCategories
       .map(
         (category) =>
           `<button type="button" class="filter-chip${category === selectedCategory ? " is-selected" : ""}" data-category="${escapeHtml(category)}" aria-pressed="${category === selectedCategory}">${escapeHtml(category)}</button>`,
@@ -306,7 +309,7 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
         (person, index) => `
           <article class="work-card">
             <a class="card-art photo-click-target ${escapeHtml(person.accent)}" style="--reveal-delay:${index * 90}ms" href="?id=${encodeURIComponent(person.id)}" aria-label="查看 ${escapeHtml(person.name)} 的作品：${escapeHtml(person.title)}">
-              <img data-photo-reveal src="${escapeHtml(person.cover)}" alt="${escapeHtml(person.title)}作品插画" loading="lazy" />
+              <img data-photo-reveal src="${escapeHtml(person.cover)}" alt="${escapeHtml(person.title)}的作品封面" loading="lazy" />
               <span class="card-number">${String(index + 1).padStart(2, "0")} <i>/</i> ${String(participants.length).padStart(2, "0")}</span>
               <span class="card-category">${escapeHtml(person.category)}</span>
             </a>
@@ -338,7 +341,6 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     app.classList.remove("detail-view");
     document.querySelector(".sample-notice").hidden = isSupabaseConfigured();
     search.value = "";
-    selectedCategory = "全部作品";
     document.getElementById("participant-count").textContent = String(participants.length).padStart(2, "0");
     const heroLabel = document.querySelector(".hero-art-label span:last-child");
     if (heroLabel) heroLabel.textContent = `NO. 01 — ${String(participants.length).padStart(2, "0")}`;
@@ -361,7 +363,10 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
           <div class="detail-meta"><span class="avatar ${escapeHtml(person.accent)}" aria-hidden="true">${escapeHtml(person.name.slice(0, 1))}</span><div><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.department)}　·　${escapeHtml(person.studentId)}</span></div></div>
           ${renderRating(person, "detail")}
         </div>
-        <div class="detail-art photo-click-target ${escapeHtml(person.accent)}"><img data-photo-reveal src="${escapeHtml(person.cover)}" alt="${escapeHtml(person.title)}作品插画" /><span class="detail-art-label">SELECTED WORK <i>✳</i></span></div>
+        <figure class="detail-art photo-click-target ${escapeHtml(person.accent)}">
+          <img data-photo-reveal src="${escapeHtml(person.cover)}" alt="${escapeHtml(person.title)}的作品封面" />
+          <figcaption class="detail-art-label">作品封面</figcaption>
+        </figure>
       </section>
       <section class="story-section">
         <div class="story-heading"><p class="eyebrow">BEHIND THE WORK <span>—</span> 创作手记</p><h2>每个故事，<br /><em>都从生活开始。</em></h2><button class="button button-outline" type="button" data-action="qr" data-id="${escapeHtml(person.id)}">查看专属二维码 <span aria-hidden="true">▦</span></button></div>
@@ -451,6 +456,8 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     const chip = event.target.closest("[data-category]");
     if (chip) {
       selectedCategory = chip.dataset.category;
+      if (chip.matches(".track-link")) search.value = "";
+      if (!filters.childElementCount) return;
       renderFilters();
       renderCards();
     }
@@ -521,6 +528,7 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     const requestedPerson = participants.find((person) => person.id === requestedId);
     if (requestedId && requestedPerson) {
       document.querySelector(".site-nav").innerHTML = '<a href="./" class="nav-link">全部作品</a><a href="#app" class="nav-link is-active">创作者故事</a>';
+      document.querySelector(".header-note").setAttribute("href", "./#works");
       renderDetail(requestedPerson);
     } else {
       renderHome();
