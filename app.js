@@ -332,12 +332,77 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     emptyState.hidden = visible.length > 0;
   };
 
+  const syncHomeNav = () => {
+    if (document.body.classList.contains("is-detail")) return;
+    const sectionLinks = {
+      "#about": "#about",
+      "#tracks": "#works",
+      "#works": "#works",
+      "#works-gallery": "#works",
+    };
+    const currentHref = sectionLinks[window.location.hash] ?? "./";
+    document.querySelectorAll(".site-nav .nav-link").forEach((link) => {
+      const isCurrent = link.getAttribute("href") === currentHref;
+      link.classList.toggle("is-active", isCurrent);
+      if (isCurrent) link.setAttribute("aria-current", currentHref === "./" ? "page" : "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  const animateWorkCount = (total) => {
+    const counter = document.getElementById("work-count");
+    counter.querySelector(".work-count-value").textContent = total;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (total === 0 || motion.matches || !("IntersectionObserver" in window) || !counter.animate) return;
+
+    const windowEl = document.createElement("span");
+    windowEl.className = "work-count-window";
+    windowEl.setAttribute("aria-hidden", "true");
+    const reel = document.createElement("span");
+    reel.className = "work-count-reel";
+    // Sample large totals so the reel stays short even for a large collection.
+    const steps = Math.min(total, 16);
+    for (let step = 0; step <= steps; step += 1) {
+      const number = document.createElement("span");
+      number.textContent = Math.round(step * total / steps);
+      reel.append(number);
+    }
+    windowEl.append(reel);
+    counter.append(windowEl);
+    counter.classList.add("is-rolling");
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.75) return;
+      observer.disconnect();
+
+      const animation = reel.animate(
+        [{ transform: "translateY(0)" }, { transform: `translateY(-${100 * steps / (steps + 1)}%)` }],
+        {
+          duration: 1050,
+          easing: getComputedStyle(counter).getPropertyValue("--ease").trim(),
+          fill: "forwards",
+        },
+      );
+      animation.onfinish = () => {
+        counter.classList.remove("is-rolling");
+        windowEl.remove();
+      };
+    }, { threshold: 0.75 });
+
+    if (entryDialog.open) {
+      entryDialog.addEventListener("close", () => observer.observe(counter), { once: true });
+    } else {
+      observer.observe(counter);
+    }
+  };
+
   const renderHome = () => {
     document.body.classList.remove("is-detail");
     app.classList.remove("detail-view");
     document.querySelector(".sample-notice").hidden = isSupabaseConfigured();
     search.value = "";
-    document.getElementById("work-count").textContent = participants.length;
+    animateWorkCount(participants.length);
     renderFilters();
     renderCards();
   };
@@ -530,6 +595,8 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     }
   };
 
+  syncHomeNav();
+  window.addEventListener("hashchange", syncHomeNav);
   setupEntryGate();
   setupTaglineReveal();
   prepareElasticText();

@@ -1,0 +1,523 @@
+/* Hallmark · v2.0.0 · redesign: full · atmospheric · track entrance · existing Red Crag palette */
+/* Critique: Use the skyline as the backdrop for a framed sculpture and three readable track entrances. */
+/* Hallmark · dismissed 29 · warm gold light inside the exhibition borders matches the stage lighting. */
+:root {
+  --scene-night: var(--exhibit-night);
+  --scene-shadow: rgba(29, 12, 9, .86);
+  --scene-glass: rgba(58, 19, 15, .83);
+  --scene-glass-soft: rgba(71, 23, 16, .34);
+  --scene-glow: rgba(255, 158, 86, .28);
+  --scene-brass: #cb9867;
+  --scene-brass-soft: rgba(214, 157, 103, .43);
+  --scene-text: #f8dfbc;
+  --gallery-red: #321915;
+  --gallery-card: #341b17;
+  --gallery-border: rgba(201, 148, 99, .45);
+  --gallery-hover: rgba(157, 59, 33, .28);
+  --intro-wine: #481d17;
+  --intro-screen: rgba(31, 14, 12, .75);
+  --intro-shadow: rgba(15, 6, 4, .38);
+}
+
+.track-section {
+  --scene-edge: 14px;
+  --scene-corner: calc(var(--scene-edge) * .8);
+  --scene-cut: polygon(
+    0 var(--scene-edge), var(--scene-edge) 0,
+    calc(100% - var(--scene-edge)) 0, 100% var(--scene-edge),
+    100% calc(100% - var(--scene-edge)), calc(100% - var(--scene-edge)) 100%,
+    var(--scene-edge) 100%, 0 calc(100% - var(--scene-edge))
+  );
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  max-width: none;
+  padding: 0;
+  color: var(--exhibit-ivory);
+  background: var(--scene-night);
+}
+
+.works-exhibition, .track-section { scroll-margin-top: calc(-1 * var(--space-16)); }
+
+.track-backdrop, .track-backdrop::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.track-backdrop { z-index: -1; }
+
+.track-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.track-backdrop::after {
+  content: "";
+  background:
+    linear-gradient(0deg, var(--scene-night), transparent 20%, transparent 76%, var(--scene-night)),
+    radial-gradient(ellipse at 42% 28%, var(--scene-shadow), transparent 48%);
+}
+
+.track-layout {
+  width: min(calc(100% - 2 * var(--exhibit-gutter)), 1440px);
+  min-height: clamp(600px, 51vw, 810px);
+  margin-inline: auto;
+  padding-block: var(--space-48) var(--space-80);
+  display: grid;
+  grid-template-columns: minmax(0, 2.12fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: clamp(var(--space-32), 6vw, var(--space-96));
+  align-items: end;
+}
+
+.track-heading {
+  min-width: 0;
+  align-self: center;
+  padding-inline-start: clamp(60px, 10vw, 170px);
+  text-align: center;
+  text-shadow: 0 3px 24px var(--scene-night);
+}
+
+.track-heading h2 {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0 0 var(--space-16);
+  color: var(--gold-light);
+  line-height: 1.03;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.track-heading .hero-calligraphy {
+  font-size: clamp(60px, 7.1vw, 112px);
+  line-height: 1.03;
+}
+
+.track-title-ending {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-16);
+  color: var(--scene-text);
+  font: 600 clamp(26px, 3vw, 46px)/1.2 var(--serif);
+  letter-spacing: .09em;
+}
+
+.track-title-ending::before, .track-title-ending::after {
+  content: "";
+  width: clamp(20px, 4vw, 56px);
+  height: 1px;
+  background: var(--scene-brass);
+}
+
+.track-heading p {
+  margin: 0;
+  color: var(--scene-text);
+  font: 500 clamp(14px, 1.4vw, 20px)/1.6 var(--serif);
+  letter-spacing: .08em;
+}
+
+.track-entries { min-width: 0; }
+
+.track-entries h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin: 0 0 var(--space-12);
+  color: var(--scene-text);
+  font: 600 var(--fs-16)/1.5 var(--serif);
+  text-shadow: 0 2px 8px var(--scene-night);
+}
+
+.track-entries h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--scene-brass), transparent);
+}
+
+.track-section .track-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(var(--space-8), 1.5vw, var(--space-24));
+}
+
+.track-section .track-link {
+  position: relative;
+  isolation: isolate;
+  min-height: 178px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: start;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-tag);
+  background: none;
+  color: var(--exhibit-ivory);
+  text-align: center;
+}
+
+.track-link::before, .track-display-frame {
+  border: 1px solid var(--scene-brass);
+  background:
+    linear-gradient(135deg, var(--scene-brass) var(--scene-corner), transparent calc(var(--scene-corner) + 1px)) top left,
+    linear-gradient(225deg, var(--scene-brass) var(--scene-corner), transparent calc(var(--scene-corner) + 1px)) top right,
+    linear-gradient(315deg, var(--scene-brass) var(--scene-corner), transparent calc(var(--scene-corner) + 1px)) bottom right,
+    linear-gradient(45deg, var(--scene-brass) var(--scene-corner), transparent calc(var(--scene-corner) + 1px)) bottom left,
+    linear-gradient(155deg, var(--scene-glass), var(--scene-glass-soft), var(--scene-glass));
+  background-size: var(--scene-edge) var(--scene-edge), var(--scene-edge) var(--scene-edge),
+    var(--scene-edge) var(--scene-edge), var(--scene-edge) var(--scene-edge), 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 24px var(--scene-glow);
+  clip-path: var(--scene-cut);
+}
+
+.track-link::before, .track-link::after, .track-display-frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.track-link::before { inset: 0; }
+
+.track-link::after, .track-display-frame::after {
+  inset: 4px;
+  border: 1px solid var(--scene-brass-soft);
+  clip-path: var(--scene-cut);
+}
+
+.track-link::after {
+  box-shadow: inset 0 0 24px var(--scene-glow);
+  opacity: .52;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.track-link:hover::after, .track-link:focus-visible::after { opacity: 1; }
+.track-section .track-link:focus-visible { outline-color: var(--gold-light); }
+.track-section .track-link:active { transform: translateY(1px); }
+
+.track-section .track-link img {
+  width: clamp(44px, 6vw, 86px);
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--scene-brass);
+  border-radius: var(--radius-tag);
+  box-shadow: 0 0 16px var(--scene-glow);
+}
+
+.track-section .track-copy { gap: var(--space-4); padding: 0; }
+.track-section .track-copy strong { color: var(--scene-text); line-height: 1.3; }
+.track-section .track-copy span { color: var(--exhibit-ivory); font-size: var(--fs-13); line-height: 1.55; }
+.track-section .track-arrow {
+  position: absolute;
+  inset: auto var(--space-8) var(--space-4) auto;
+  padding: 0;
+  color: var(--scene-brass);
+  line-height: 1;
+}
+
+.track-display {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: var(--space-16) 0 var(--space-40);
+}
+
+.track-display-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--scene-glass-soft);
+}
+
+.track-display-caption {
+  position: relative;
+  padding: var(--space-16) var(--space-8);
+  color: var(--scene-text);
+  font-size: var(--fs-13);
+  text-align: center;
+  text-shadow: 0 2px 8px var(--scene-night);
+  pointer-events: none;
+}
+
+.track-display-viewport {
+  position: absolute;
+  inset: 14% -15% -31%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 44% 10% at 50% 81%, var(--scene-shadow), transparent),
+    radial-gradient(ellipse 55% 23% at 50% 76%, var(--scene-glow), transparent);
+}
+
+.track-display .monument-canvas { mask-image: none; }
+.track-display.is-3d-ready .monument-canvas { opacity: 1; }
+.track-display.is-3d-ready .track-display-fallback { visibility: hidden; }
+
+.track-display-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 56rem) {
+  .track-layout { column-gap: var(--space-24); }
+  .track-heading { padding-inline-start: var(--space-32); }
+}
+
+@media (max-width: 45rem) {
+  .works-exhibition, .track-section { scroll-margin-top: calc(-1 * var(--space-8)); }
+
+  .track-layout {
+    width: calc(100% - 2 * var(--space-16));
+    min-height: auto;
+    padding-block: var(--space-32) var(--space-64);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: var(--space-24);
+  }
+
+  .track-backdrop img { object-position: 30% top; }
+  .track-backdrop::after {
+    background:
+      linear-gradient(0deg, var(--scene-night), transparent 25%, var(--scene-shadow) 64%, transparent 87%, var(--scene-night)),
+      radial-gradient(ellipse at 75% 17%, var(--scene-shadow), transparent 58%);
+  }
+
+  .track-heading { padding: var(--space-32) 0 var(--space-16); }
+  .track-heading .hero-calligraphy { font-size: clamp(45px, 12.5vw, 70px); }
+  .track-heading h2 { margin-bottom: var(--space-12); }
+  .track-title-ending { font-size: var(--fs-28); }
+
+  .track-section .track-link {
+    --scene-edge: 9px;
+    min-height: 154px;
+    padding: var(--space-12) var(--space-8);
+  }
+
+  .track-section .track-link img { width: 54px; }
+  .track-section .track-copy strong { font-size: var(--fs-16); }
+  .track-section .track-copy span { font-size: var(--fs-12); line-height: 1.45; }
+
+  .track-display-viewport { inset: 10% -15% -27%; }
+
+  .track-display {
+    grid-column: 1;
+    grid-row: auto;
+    width: min(80%, 360px);
+    aspect-ratio: 1.05;
+    margin: 0 auto var(--space-24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-section .track-link, .track-link::after { transition: none; }
+  .track-section .track-link:active { transform: none; }
+}
+
+.works-exhibition {
+  background: linear-gradient(180deg, var(--exhibit-night), var(--gallery-red) 42%, var(--exhibit-coal));
+  color: var(--exhibit-ivory);
+}
+
+.works-exhibition .works-section { padding-block-end: var(--space-32); }
+
+.works-exhibition .section-count,
+.works-exhibition .sample-notice,
+.works-exhibition .results-note,
+.works-exhibition .empty-state,
+.works-exhibition .card-description,
+.works-exhibition .card-person > div > span,
+.works-exhibition .peek-rating {
+  color: var(--exhibit-caption);
+}
+
+.works-exhibition .section-count strong,
+.works-exhibition .card-link,
+.works-exhibition .empty-state .text-link,
+.works-exhibition .peek-rating__star:is(.is-lit, :hover, :focus-visible) {
+  color: var(--gold-light);
+}
+
+#work-count {
+  position: relative;
+  line-height: 1.15;
+}
+
+#work-count.is-rolling .work-count-value { opacity: 0; }
+
+.work-count-window {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  text-align: end;
+}
+
+.work-count-reel, .work-count-reel > span { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  #work-count.is-rolling .work-count-value { opacity: 1; }
+  .work-count-window { display: none; }
+}
+
+.works-exhibition .collection-toolbar,
+.works-exhibition .work-card {
+  background: var(--gallery-card);
+  border: 1px solid var(--gallery-border);
+  color: var(--exhibit-ivory);
+}
+
+.works-exhibition .filter-chip,
+.works-exhibition .search-box,
+.works-exhibition .search-box kbd,
+.works-exhibition .search-box input::placeholder,
+.works-exhibition .qr-mini {
+  color: var(--exhibit-caption);
+}
+
+.works-exhibition .filter-chip:hover:not(.is-selected) { background: var(--gallery-hover); }
+.works-exhibition .filter-chip.is-selected { border-color: var(--exhibit-line); color: var(--exhibit-ivory); }
+.works-exhibition .search-box kbd,
+.works-exhibition .qr-mini { border-color: var(--gallery-border); }
+
+.works-exhibition .filter-chip { min-height: 44px; }
+.works-exhibition .search-box { border: 0; padding: 0; }
+
+.works-exhibition .search-box input {
+  min-height: 44px;
+  padding-inline: var(--space-8);
+  border: 1px solid var(--exhibit-line);
+  border-radius: var(--radius-tag);
+  background: var(--exhibit-coal);
+  color: var(--exhibit-ivory);
+  color-scheme: dark;
+}
+.works-exhibition .qr-mini:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.works-exhibition .card-art { background: var(--exhibit-coal); }
+
+.exhibition-credits { display: none; }
+
+body:has(.works-exhibition) > .site-footer .exhibition-credits {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--space-16);
+  margin: 0;
+  color: var(--exhibit-caption);
+  font-size: var(--fs-14);
+  line-height: 1.5;
+}
+
+.exhibition-credits > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.exhibition-credits dd { margin: 0; }
+
+.exhibition-credits .text-link {
+  min-height: 44px;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.exhibition-credits .text-link:hover { color: var(--exhibit-ivory); }
+
+body:has(.works-exhibition) > .site-footer {
+  min-height: 0;
+  padding-block: var(--space-12) var(--space-4);
+  flex-wrap: wrap;
+  background: var(--exhibit-coal);
+  border-color: var(--gallery-border);
+  color: var(--exhibit-ivory);
+}
+
+body:has(.works-exhibition) > .site-footer :is(.footer-year, .brand-copy small) { color: var(--exhibit-caption); }
+body:has(.works-exhibition) > .site-footer .footer-year:hover { color: var(--gold-light); }
+
+@media (max-width: 45rem) {
+  .works-exhibition .works-section { padding-block-end: var(--space-24); }
+}
+
+@media (max-width: 24rem) {
+  body:has(.works-exhibition) > .site-footer .exhibition-credits {
+    column-gap: var(--space-8);
+    font-size: var(--fs-12);
+  }
+
+  .exhibition-credits .text-link { font-size: inherit; }
+}
+
+/* Hallmark · redesign: polish · activity introduction */
+.intro-strip {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(var(--space-40), 5vw, var(--space-80)) clamp(var(--space-48), 7vw, var(--space-96));
+  background: var(--exhibit-night);
+  color: var(--exhibit-ivory);
+}
+
+.intro-strip::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--exhibit-coal), transparent 24%, transparent 74%, var(--exhibit-night)),
+    linear-gradient(90deg, var(--intro-screen), var(--intro-screen) 30%, var(--exhibit-night) 73%),
+    url("assets/images/hongyan-figures.webp") left 42% / auto 124% no-repeat,
+    var(--intro-wine);
+}
+
+.intro-copy { max-width: 34em; }
+
+.intro-copy::before {
+  content: "";
+  display: block;
+  width: var(--space-64);
+  height: 1px;
+  margin-block-end: var(--space-24);
+  background: linear-gradient(90deg, var(--gold-light), var(--exhibit-line), transparent);
+}
+
+.intro-copy h2 { color: var(--gold-light); }
+
+.intro-strip .intro-copy p {
+  max-width: 30em;
+  color: var(--exhibit-ivory);
+  line-height: 2.05;
+}
+
+.intro-monument-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--exhibit-line);
+  border-radius: var(--radius-button);
+  box-shadow: 0 var(--space-24) var(--space-48) var(--intro-shadow);
+}
+
+.intro-strip .monument-caption { color: var(--exhibit-caption); }
+
+@media (max-width: 45rem) {
+  .intro-strip { row-gap: var(--space-24); }
+  .intro-strip::before { background-size: auto, auto, auto 75%, auto; }
+  .intro-copy::before { margin-block-end: var(--space-16); }
+}

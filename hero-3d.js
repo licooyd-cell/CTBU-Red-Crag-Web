@@ -1,22 +1,56 @@
-// The activity introduction and its poster are available before the 3D scene loads.
-const stage = document.querySelector(".monument-stage");
-const mount = stage?.querySelector(".monument-canvas");
-
-if (mount && !new URLSearchParams(location.search).has("id")) {
-  const start = () => initializeMonument().catch(() => {
-    stage.classList.remove("is-3d-ready");
-    stage.dataset.monumentState = "fallback";
-  });
-  const preload = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    preload.disconnect();
-    if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1000 });
-    else window.setTimeout(start, 100);
-  }, { rootMargin: "160px" });
-  preload.observe(stage);
+// Keep the posters visible until each exhibit has rendered its first frame.
+if (!new URLSearchParams(location.search).has("id")) {
+  for (const stage of document.querySelectorAll(".monument-stage, .track-display")) {
+    const mount = stage.querySelector(".monument-canvas");
+    const start = () => initializeMonument(stage, mount).catch(() => {
+      stage.classList.remove("is-3d-ready");
+      stage.dataset.monumentState = "fallback";
+    });
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preload.disconnect();
+      if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1000 });
+      else window.setTimeout(start, 100);
+    }, { rootMargin: "160px" });
+    preload.observe(stage);
+  }
 }
 
-async function initializeMonument() {
+function createExhibitionPedestal(THREE, { texture, lowQuality }) {
+  const pedestal = new THREE.Group();
+  const grain = texture((context, size) => {
+    context.fillStyle = "#b3a18b";
+    context.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 2) {
+      const shade = Math.round(169 + 32 * Math.sin(y * 7.73) + 23 * Math.cos(y * 21.7));
+      context.fillStyle = "rgb(" + [shade, shade, shade].join(" ") + ")";
+      context.fillRect(0, y, size, 1);
+    }
+  }, 256);
+  const bronze = new THREE.MeshStandardMaterial({
+    color: "#713523", metalness: .77, roughness: .42, bumpMap: grain, bumpScale: .05,
+  });
+  const gold = new THREE.MeshStandardMaterial({
+    color: "#e8a34d", metalness: .69, roughness: .3, emissive: "#a7470c", emissiveIntensity: .78,
+  });
+  const segments = lowQuality ? 48 : 96;
+  const tiers = [
+    { radius: 5.75, height: .24, top: -2.99 },
+    { radius: 5.28, height: .43, top: -2.56 },
+    { radius: 4.76, height: .47, top: -2.09 },
+  ];
+  for (const { radius, height, top } of tiers) {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius + .09, height, segments), bronze);
+    body.position.y = top - height / 2;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, .026, 8, segments), gold);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = top;
+    pedestal.add(body, rim);
+  }
+  return pedestal;
+}
+
+async function initializeMonument(stage, mount) {
   if (!mount.isConnected) return;
   stage.dataset.monumentState = "loading";
   let importTimer;
@@ -34,6 +68,7 @@ async function initializeMonument() {
   if (!mount.isConnected) return;
 
   const [THREE, { RoomEnvironment }, { createHongyanMonument }] = modules;
+  const isTrackDisplay = stage.classList.contains("track-display");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const smallScreen = window.matchMedia("(max-width: 767px)");
   const weakDevice = Number(navigator.hardwareConcurrency) > 0 && navigator.hardwareConcurrency <= 4;
@@ -166,7 +201,8 @@ async function initializeMonument() {
       textures.add(texture);
       return texture;
     };
-    const monument = createHongyanMonument(THREE, { texture: canvasTexture, lowQuality: smallScreen.matches || weakDevice });
+    const geometryOptions = { texture: canvasTexture, lowQuality: smallScreen.matches || weakDevice };
+    const monument = createHongyanMonument(THREE, geometryOptions);
     model = monument.model;
     beams = monument.atmosphere;
     model.traverse((node) => {
@@ -175,8 +211,9 @@ async function initializeMonument() {
       }
     });
     scene.add(model, beams);
-    const focusPoint = new THREE.Vector3(0, .9, 0);
-    const framingDirection = new THREE.Vector3(5.4, 2.9, 11.8).normalize();
+    if (isTrackDisplay) scene.add(createExhibitionPedestal(THREE, geometryOptions));
+    const focusPoint = new THREE.Vector3(0, isTrackDisplay ? -.3 : .9, 0);
+    const framingDirection = new THREE.Vector3(5.4, isTrackDisplay ? 2.45 : 2.9, 11.8).normalize();
 
     const resize = () => {
       if (disposed || !mount.isConnected) return;
@@ -192,7 +229,8 @@ async function initializeMonument() {
       renderer.setSize(width, height, false);
       beams.visible = !lowResolution;
       camera.aspect = width / height;
-      const distance = Math.max(9.2, 10.4 / camera.aspect) / (2 * Math.tan(THREE.MathUtils.degToRad(35 / 2)));
+      const frameSize = isTrackDisplay ? Math.max(9.7, 12.9 / camera.aspect) : Math.max(9.2, 10.4 / camera.aspect);
+      const distance = frameSize / (2 * Math.tan(THREE.MathUtils.degToRad(35 / 2)));
       camera.position.copy(framingDirection).multiplyScalar(distance).add(focusPoint);
       camera.lookAt(focusPoint);
       camera.clearViewOffset();

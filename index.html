@@ -12,6 +12,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="exhibition.css" />
+    <link rel="stylesheet" href="exhibition-scenes.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=DM+Mono:wght@400&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" rel="stylesheet" />
@@ -74,61 +75,80 @@
           <p>活动面向重庆工商大学在校本科生和研究生。参赛者围绕红岩精神、重庆城市精神和工匠精神完成原创建模，通过统一打印把设计做成实物，并讲述作品的由来和制作过程。</p>
         </div>
         <figure class="monument">
-          <div class="monument-stage" role="img" aria-label="红旗、山城吊脚楼、重庆桥梁和红色丝带组成的红岩主题雕塑">
-            <img class="monument-poster" src="assets/images/hongyan-monument.webp" width="1000" height="720" loading="lazy" decoding="async" alt="" />
-            <div class="monument-canvas" aria-hidden="true"></div>
-          </div>
-          <figcaption class="monument-caption">红岩主题三维场景</figcaption>
+          <img class="intro-monument-image" src="assets/images/hongyan-hero-memorial.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="红岩英雄群像与重庆山城建筑、桥梁被金色光带环绕" />
+          <figcaption class="monument-caption">红岩精神英雄纪念雕塑</figcaption>
         </figure>
       </section>
 
       <div id="app">
-        <section class="track-section" id="tracks" aria-labelledby="tracks-title">
-          <h2 id="tracks-title">文创赛道</h2>
-          <div class="track-grid">
-            <a class="track-link text-link" href="#works" data-category="山城有形">
-              <img src="assets/images/hongyan-bridge.webp" width="720" height="397" loading="lazy" decoding="async" alt="" />
-              <span class="track-copy"><strong>山城有形</strong><span>从两江交汇、桥梁、山城步道和梯坎生活中取材。</span></span>
-              <span class="track-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="track-link text-link" href="#works" data-category="匠心工商">
-              <img src="assets/images/hongyan-craft.webp" width="356" height="184" loading="lazy" decoding="async" alt="" />
-              <span class="track-copy"><strong>匠心工商</strong><span>从校园生活、学习场景或学科特色中取材，体现工匠精神。</span></span>
-              <span class="track-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="track-link text-link" href="#works" data-category="融创共生">
-              <img src="assets/images/hongyan-spirit.webp" width="640" height="344" loading="lazy" decoding="async" alt="" />
-              <span class="track-copy"><strong>融创共生</strong><span>可围绕红岩精神、重庆城市精神或工匠精神创作，也可融合多种主题。</span></span>
-              <span class="track-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
+        <div class="works-exhibition" id="works">
+          <section class="track-section" id="tracks" aria-labelledby="tracks-title">
+            <picture class="track-backdrop" aria-hidden="true">
+              <source media="(max-width: 720px)" srcset="assets/images/hongyan-track-scene-mobile.webp" />
+              <img src="assets/images/hongyan-track-scene.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" />
+            </picture>
+            <div class="track-layout">
+              <div class="track-heading">
+                <h2 id="tracks-title"><span class="hero-calligraphy">红岩铸魂</span><span class="track-title-ending">3D文创季</span></h2>
+                <p>让精神可触摸，让创意有形状。</p>
+              </div>
+              <div class="track-entries">
+                <h3>文创赛道</h3>
+                <div class="track-grid">
+                  <a class="track-link text-link" href="#works-gallery" data-category="山城有形">
+                    <img src="assets/images/hongyan-bridge.webp" width="720" height="397" loading="lazy" decoding="async" alt="" />
+                    <span class="track-copy"><strong>山城有形</strong><span>从两江交汇、桥梁、山城步道和梯坎生活中取材。</span></span>
+                    <span class="track-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="track-link text-link" href="#works-gallery" data-category="匠心工商">
+                    <img src="assets/images/hongyan-craft.webp" width="356" height="184" loading="lazy" decoding="async" alt="" />
+                    <span class="track-copy"><strong>匠心工商</strong><span>从校园生活、学习场景或学科特色中取材，体现工匠精神。</span></span>
+                    <span class="track-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="track-link text-link" href="#works-gallery" data-category="融创共生">
+                    <img src="assets/images/hongyan-spirit.webp" width="640" height="344" loading="lazy" decoding="async" alt="" />
+                    <span class="track-copy"><strong>融创共生</strong><span>可围绕红岩精神、重庆城市精神或工匠精神创作，也可融合多种主题。</span></span>
+                    <span class="track-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <figure class="track-display">
+                <div class="track-display-frame" aria-hidden="true"></div>
+                <div class="track-display-viewport" role="img" aria-label="暖金色圆形展台上的红岩主题雕塑">
+                  <img class="track-display-fallback" src="assets/images/hongyan-track-monument.webp" width="505" height="645" loading="lazy" decoding="async" alt="" />
+                  <div class="monument-canvas" aria-hidden="true"></div>
+                </div>
+                <figcaption class="track-display-caption">红岩主题三维场景</figcaption>
+              </figure>
+            </div>
+          </section>
 
-        <section class="works-section" id="works" aria-labelledby="works-title">
-          <div class="section-heading">
-            <h2 id="works-title">作品展示</h2>
-            <p class="section-count"><strong id="work-count">0</strong> <span>件作品</span></p>
-          </div>
+          <section class="works-section" id="works-gallery" aria-labelledby="works-title">
+            <div class="section-heading">
+              <h2 id="works-title">作品展示</h2>
+              <p class="section-count"><strong id="work-count"><span class="work-count-value">0</span></strong> <span>件作品</span></p>
+            </div>
 
-          <div class="collection-toolbar">
-            <div class="filter-list" id="filters" role="group" aria-label="按作品类别筛选"></div>
-            <label class="search-box">
-              <span class="search-icon" aria-hidden="true">⌕</span>
-              <span class="visually-hidden">搜索作品名、作者或院系</span>
-              <input id="search" type="search" placeholder="搜索作品名、作者或院系" autocomplete="off" />
-              <kbd>/</kbd>
-            </label>
-          </div>
+            <div class="collection-toolbar">
+              <div class="filter-list" id="filters" role="group" aria-label="按作品类别筛选"></div>
+              <label class="search-box">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <span class="visually-hidden">搜索作品名、作者或院系</span>
+                <input id="search" type="search" placeholder="搜索作品名、作者或院系" autocomplete="off" />
+                <kbd>/</kbd>
+              </label>
+            </div>
 
-          <p class="sample-notice">当前展示的是示例作品。</p>
-          <div class="results-note" id="results-note" aria-live="polite"></div>
-          <div class="works-grid" id="works-grid"></div>
-          <div class="empty-state" id="empty-state" hidden>
-            <span aria-hidden="true">⌕</span>
-            <p>未找到符合条件的作品</p>
-            <button type="button" class="text-link" data-action="reset-filters">清除筛选</button>
-          </div>
-        </section>
+            <p class="sample-notice">当前展示的是示例作品。</p>
+            <div class="results-note" id="results-note" aria-live="polite"></div>
+            <div class="works-grid" id="works-grid"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span aria-hidden="true">⌕</span>
+              <p>未找到符合条件的作品</p>
+              <button type="button" class="text-link" data-action="reset-filters">清除筛选</button>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
 
@@ -139,6 +159,16 @@
       </a>
       <span class="footer-year">重庆 · 2026</span>
       <a class="footer-year" href="admin.html">管理员入口</a>
+      <dl class="exhibition-credits">
+        <div>
+          <dt>承办单位：</dt>
+          <dd><a class="text-link" href="https://tchao8820.github.io/ctbu-kexie-website/">机械工程学院科技协会</a></dd>
+        </div>
+        <div>
+          <dt>指导老师：</dt>
+          <dd><a class="text-link" href="https://faculty.ctbu.edu.cn/dsfc.jsp?urltype=tree.TreeTempUrl&amp;wbtreeid=1008">刘静</a></dd>
+        </div>
+      </dl>
     </footer>
 
     <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
