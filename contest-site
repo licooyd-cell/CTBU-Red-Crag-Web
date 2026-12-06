@@ -1,0 +1,20 @@
+contest-site/
+├── package.json
+├── next.config.js
+├── prisma/
+│   └── schema.prisma
+├── lib/
+│   ├── prisma.js
+│   └── r2.js
+├── app/
+│   ├── layout.js
+│   ├── page.js                    ← 一级页面：网站介绍
+│   ├── p/[slug]/page.js           ← 二级页面：参赛者 + 作品
+│   ├── admin/page.js              ← 后台管理
+│   └── api/
+│       ├── visit/route.js         ← 访问计数
+│       ├── score/route.js         ← 评审打分
+│       ├── upload/route.js        ← 上传到 R2
+│       ├── contestants/route.js   ← 参赛者 CRUD
+│       └── qrcode/route.js        ← 生成二维码
+└── .env.local                     ← 环境变量（不提交到 GitHub）
