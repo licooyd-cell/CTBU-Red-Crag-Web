@@ -1,21 +1,24 @@
-// Progressive enhancement: text and the local SVG never wait for the CDN.
-const hero = document.querySelector(".hero");
-const artwork = hero?.querySelector(".hero-art");
-const mount = artwork?.querySelector(".hero-canvas-mount");
+// The activity introduction and its poster are available before the 3D scene loads.
+const stage = document.querySelector(".monument-stage");
+const mount = stage?.querySelector(".monument-canvas");
 
-if (hero && artwork && mount && !new URLSearchParams(location.search).has("id")) {
-  const start = () => initializeHero().catch(() => {
-    artwork.classList.remove("is-3d-ready");
-    artwork.dataset.heroState = "fallback";
+if (mount && !new URLSearchParams(location.search).has("id")) {
+  const start = () => initializeMonument().catch(() => {
+    stage.classList.remove("is-3d-ready");
+    stage.dataset.monumentState = "fallback";
   });
-  // Allow the first HTML/CSS paint before importing or constructing the scene.
-  if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1000 });
-  else window.setTimeout(start, 100);
+  const preload = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    preload.disconnect();
+    if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1000 });
+    else window.setTimeout(start, 100);
+  }, { rootMargin: "160px" });
+  preload.observe(stage);
 }
 
-async function initializeHero() {
+async function initializeMonument() {
   if (!mount.isConnected) return;
-  artwork.dataset.heroState = "loading";
+  stage.dataset.monumentState = "loading";
   let importTimer;
   let modules;
   try {
@@ -41,7 +44,7 @@ async function initializeHero() {
   let environment;
   let frame = 0;
   let disposed = false;
-  let visible = hero.getBoundingClientRect().bottom > 0 && hero.getBoundingClientRect().top < innerHeight;
+  let visible = false;
   let elapsed = 0;
   let lastTime = 0;
   let width = 1;
@@ -81,11 +84,11 @@ async function initializeHero() {
     environment?.dispose();
     renderer?.dispose();
     renderer?.domElement.remove();
-    artwork.classList.remove("is-3d-ready");
+    stage.classList.remove("is-3d-ready");
   };
   const fallback = () => {
     dispose();
-    artwork.dataset.heroState = "fallback";
+    stage.dataset.monumentState = "fallback";
   };
   const draw = () => {
     if (disposed || !mount.isConnected) return;
@@ -124,15 +127,13 @@ async function initializeHero() {
     renderer.toneMappingExposure = 1.5;
     renderer.domElement.setAttribute("aria-hidden", "true");
     renderer.domElement.style.pointerEvents = "none";
-    renderer.debug.onShaderError = () => { throw new Error("Hero shader compilation failed"); };
+    renderer.debug.onShaderError = () => { throw new Error("Monument shader compilation failed"); };
     listen(renderer.domElement, "webglcontextlost", (event) => {
       event.preventDefault();
       fallback();
     });
 
     camera = new THREE.PerspectiveCamera(35, 1, .1, 50);
-    camera.position.set(5.4, 3.9, 11.8);
-    camera.lookAt(0, 1, 0);
     const room = new RoomEnvironment();
     const pmrem = new THREE.PMREMGenerator(renderer);
     try {
@@ -174,6 +175,7 @@ async function initializeHero() {
       }
     });
     scene.add(model, beams);
+    const focusPoint = new THREE.Vector3(0, .9, 0);
     const framingDirection = new THREE.Vector3(5.4, 2.9, 11.8).normalize();
 
     const resize = () => {
@@ -190,9 +192,9 @@ async function initializeHero() {
       renderer.setSize(width, height, false);
       beams.visible = !lowResolution;
       camera.aspect = width / height;
-      const distance = Math.max(8.3, 9.4 / camera.aspect) / (2 * Math.tan(THREE.MathUtils.degToRad(35 / 2)));
-      camera.position.copy(framingDirection).multiplyScalar(distance).add(new THREE.Vector3(0, 1, 0));
-      camera.lookAt(0, 1, 0);
+      const distance = Math.max(9.2, 10.4 / camera.aspect) / (2 * Math.tan(THREE.MathUtils.degToRad(35 / 2)));
+      camera.position.copy(framingDirection).multiplyScalar(distance).add(focusPoint);
+      camera.lookAt(focusPoint);
       camera.clearViewOffset();
       camera.updateProjectionMatrix();
       draw();
@@ -200,8 +202,8 @@ async function initializeHero() {
     resize();
     if (disposed) return;
     mount.append(renderer.domElement);
-    artwork.classList.add("is-3d-ready");
-    artwork.dataset.heroState = "ready";
+    stage.classList.add("is-3d-ready");
+    stage.dataset.monumentState = "ready";
 
     const observer = new ResizeObserver(resize);
     observer.observe(mount);
@@ -211,22 +213,21 @@ async function initializeHero() {
       if (visible) schedule();
       else stop();
     }, { threshold: 0 });
-    intersection.observe(hero);
+    intersection.observe(stage);
     disposers.push(() => intersection.disconnect());
-    // The data container may change independently. Dispose only if the Hero is removed.
     const removal = new MutationObserver(() => {
       if (!mount.isConnected) dispose();
     });
-    removal.observe(hero.parentElement, { childList: true, subtree: true });
+    removal.observe(document.querySelector("main"), { childList: true, subtree: true });
     disposers.push(() => removal.disconnect());
     listen(document, "visibilitychange", () => document.hidden ? stop() : schedule());
-    listen(artwork, "pointermove", (event) => {
+    listen(stage, "pointermove", (event) => {
       if (motion.matches || smallScreen.matches || event.pointerType !== "mouse") return;
-      const bounds = artwork.getBoundingClientRect();
+      const bounds = stage.getBoundingClientRect();
       target.set((event.clientX - bounds.left) / bounds.width * 2 - 1, (event.clientY - bounds.top) / bounds.height * 2 - 1);
       target.clampLength(0, 1).multiplyScalar(5);
     }, { passive: true });
-    listen(artwork, "pointerleave", () => target.set(0, 0));
+    listen(stage, "pointerleave", () => target.set(0, 0));
     listen(motion, "change", () => {
       stop();
       target.set(0, 0);
@@ -242,6 +243,6 @@ async function initializeHero() {
     schedule();
   } catch (error) {
     fallback();
-    console.info("Hero uses the local SVG fallback:", error.message);
+    console.info("Monument uses its local poster:", error.message);
   }
 }

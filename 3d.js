@@ -238,6 +238,32 @@ export function createHongyanMonument(THREE, { texture, lowQuality }) {
   const halo = new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve, 56, .065, 5, false), new THREE.MeshBasicMaterial({ color: '#ffb852', transparent: true, opacity: .12, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   model.add(halo);
 
+  // The fabric passes behind the monument and opens out into the space on either side.
+  const silkCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-5.9, -1.9, .8), new THREE.Vector3(-4.5, -1.18, .48),
+    new THREE.Vector3(-3.8, -.71, -.2), new THREE.Vector3(-2.3, -.93, -.85),
+    new THREE.Vector3(.5, -1.15, -1.3), new THREE.Vector3(2.7, -1.12, -.82),
+    new THREE.Vector3(3.9, -.56, -.98), new THREE.Vector3(4.8, .23, -1.34),
+    new THREE.Vector3(6.0, .52, -1.54),
+  ]);
+  const silk = new THREE.PlaneGeometry(1, 1, lowQuality ? 44 : 80, 8);
+  const silkVertices = silk.attributes.position;
+  const point = new THREE.Vector3();
+  for (let i = 0; i < silkVertices.count; i++) {
+    const along = silkVertices.getX(i) + .5;
+    const across = silkVertices.getY(i);
+    silkCurve.getPoint(along, point);
+    const twist = -.18 + .65 * Math.sin(along * Math.PI * 4.4);
+    const width = .62 * Math.sin(Math.PI * along) ** .45;
+    const fold = .045 * Math.sin(across * Math.PI * 5 + along * 9) * Math.sin(Math.PI * along);
+    silkVertices.setXYZ(i, point.x, point.y + across * width * Math.cos(twist), point.z + across * width * Math.sin(twist) + fold);
+  }
+  silk.computeVertexNormals();
+  const silkMaterial = new THREE.MeshPhysicalMaterial({
+    color: '#9c1e22', roughness: .45, metalness: .08, sheen: .75, sheenColor: '#ed6550', side: THREE.DoubleSide,
+  });
+  addMesh(silk, silkMaterial, 0, 0, 0);
+
   // Warm contact shadow and two softly feathered shafts of light.
   const radial = texture((ctx, size) => {
     const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);

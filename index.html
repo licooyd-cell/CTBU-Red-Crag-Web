@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="红岩铸魂-3D文创季，记录参赛者的作品、创作故事与青春表达。"
+      content="红岩铸魂——3D文创季，记录参赛者的作品、创作故事与青春表达。"
     />
     <meta name="theme-color" content="#A83422" />
-    <title>红岩铸魂-3D文创季</title>
+    <title>红岩铸魂——3D文创季</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="exhibition.css" />
@@ -21,8 +21,8 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+          "three": "./assets/vendor/three-0.160.0/three.module.min.js",
+          "three/addons/environments/RoomEnvironment.js": "./assets/vendor/three-0.160.0/RoomEnvironment.js"
         }
       }
     </script>
@@ -33,22 +33,23 @@
     <div class="page-grain" aria-hidden="true"></div>
     <div class="page-vignette" aria-hidden="true"></div>
     <div class="page-bloom" aria-hidden="true"></div>
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="红岩铸魂-3D文创季首页">
-        <span class="brand-mark" aria-hidden="true">岩</span>
-        <span class="brand-copy">
+    <header class="site-header exhibition-header">
+      <a class="brand exhibition-brand" href="./" aria-label="重庆工商大学 · 红岩铸魂——3D文创季首页">
+        <img class="school-crest" src="assets/images/ctbu-crest.jpg" width="365" height="366" alt="" />
+        <span class="school-brand-copy">
+          <span class="school-name">重庆工商大学</span>
+          <span class="school-name-en" lang="en">Chongqing Technology and Business University</span>
+        </span>
+        <span class="brand-copy exhibition-brand-copy">
           <strong>红岩铸魂</strong>
           <small>3D文创季</small>
         </span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="./" class="nav-link is-active">作品集</a>
-        <a href="#about" class="nav-link">关于展览</a>
+        <a href="./" class="nav-link is-active" aria-current="page">首页</a>
+        <a href="#about" class="nav-link">活动介绍</a>
+        <a href="#works" class="nav-link">作品展示</a>
       </nav>
-      <a class="header-note" href="#works">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>记录此刻的青年表达</span>
-      </a>
     </header>
 
     <main>
@@ -58,105 +59,84 @@
           <img src="assets/images/hongyan-panorama.webp" width="1672" height="941" alt="" fetchpriority="high" />
         </picture>
         <div class="hero-copy">
-          <p class="eyebrow"><span>CHONGQING · 2026</span><i></i> 红岩精神 · 数字新生</p>
-          <h1 id="hero-title">红岩铸魂<br /><em class="hero-title-ending">让信仰，有形。</em></h1>
-          <p class="hero-description">
-            以红岩精神为根，以 3D 创作为笔。<br />
-            将山城的记忆、信仰与温度，凝聚成可触可感的文创新生。
-          </p>
+          <h1 id="hero-title"><span class="hero-calligraphy">红岩铸魂</span><br /><em class="hero-title-ending">3D文创季</em></h1>
+          <p class="hero-description">让精神可触摸，让创意有形状。</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#works">走进文创作品 <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#about">关于本次展览 <span aria-hidden="true">→</span></a>
+            <a class="button button-dark" href="#works">浏览作品 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about">活动介绍 <span aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-note">一座山城，一份信仰，无限种创造。</p>
         </div>
-        <div class="hero-art" aria-label="红旗岩体、山城吊脚楼、重庆桥梁与金色光带组成的红岩主题三维纪念雕塑" role="img">
-          <div class="hero-canvas-mount" aria-hidden="true"></div>
-          <div class="hero-art-label"><span>HONGYAN · THE SPIRIT LIVES ON</span><span>2026</span></div>
-          <div class="hero-stamp" aria-hidden="true">
-            <span>山</span><span>城</span><span>有</span><span>声</span>
+      </section>
+
+      <section class="intro-strip" id="about" aria-labelledby="about-title">
+        <div class="intro-copy">
+          <h2 id="about-title">活动介绍</h2>
+          <p>活动面向重庆工商大学在校本科生和研究生。参赛者围绕红岩精神、重庆城市精神和工匠精神完成原创建模，通过统一打印把设计做成实物，并讲述作品的由来和制作过程。</p>
+        </div>
+        <figure class="monument">
+          <div class="monument-stage" role="img" aria-label="红旗、山城吊脚楼、重庆桥梁和红色丝带组成的红岩主题雕塑">
+            <img class="monument-poster" src="assets/images/hongyan-monument.webp" width="1000" height="720" loading="lazy" decoding="async" alt="" />
+            <div class="monument-canvas" aria-hidden="true"></div>
           </div>
-          <div class="hero-caption">以数字之形<br />续写信仰之光</div>
-        </div>
-        <div class="hero-index" aria-hidden="true">CHONGQING / 3D CULTURAL SEASON</div>
+          <figcaption class="monument-caption">红岩主题三维场景</figcaption>
+        </figure>
       </section>
 
       <div id="app">
-        <section class="intro-strip" id="about" aria-labelledby="about-title">
-          <div class="intro-copy">
-            <span class="strip-index">展览手记</span>
-            <h2 id="about-title">红岩精神与青年创作</h2>
-            <p>红岩，是一方精神的坐标。<br class="mobile-break" />而今天，故事由年轻的创作者继续书写。</p>
-            <span class="strip-aside">在作品里，遇见真实</span>
-          </div>
-          <img class="intro-image" src="assets/images/hongyan-figures.webp" width="670" height="559" loading="lazy" decoding="async" alt="红岩主题群像与重庆山城的艺术合成画面" />
-        </section>
-
         <section class="track-section" id="tracks" aria-labelledby="tracks-title">
           <h2 id="tracks-title">文创赛道</h2>
           <div class="track-grid">
             <a class="track-link text-link" href="#works" data-category="山城有形">
               <img src="assets/images/hongyan-bridge.webp" width="720" height="397" loading="lazy" decoding="async" alt="" />
-              <span class="track-copy"><strong>山城有形</strong><span>重庆城市精神文创</span></span>
+              <span class="track-copy"><strong>山城有形</strong><span>从两江交汇、桥梁、山城步道和梯坎生活中取材。</span></span>
               <span class="track-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="track-link text-link" href="#works" data-category="匠心工商">
               <img src="assets/images/hongyan-craft.webp" width="356" height="184" loading="lazy" decoding="async" alt="" />
-              <span class="track-copy"><strong>匠心工商</strong><span>工匠精神与校园文创</span></span>
+              <span class="track-copy"><strong>匠心工商</strong><span>从校园生活、学习场景或学科特色中取材，体现工匠精神。</span></span>
               <span class="track-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="track-link text-link" href="#works" data-category="融创共生">
               <img src="assets/images/hongyan-spirit.webp" width="640" height="344" loading="lazy" decoding="async" alt="" />
-              <span class="track-copy"><strong>融创共生</strong><span>精神融合文创</span></span>
+              <span class="track-copy"><strong>融创共生</strong><span>可围绕红岩精神、重庆城市精神或工匠精神创作，也可融合多种主题。</span></span>
               <span class="track-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
 
-        <section class="works-section" id="works">
+        <section class="works-section" id="works" aria-labelledby="works-title">
           <div class="section-heading">
-            <div>
-              <p class="eyebrow section-eyebrow">THE COLLECTION <span>—</span> 作品档案</p>
-              <h2>每一件作品，<em>都是一段出发。</em></h2>
-            </div>
-            <p class="section-count"><strong id="participant-count">00</strong><span>位创作者</span></p>
+            <h2 id="works-title">作品展示</h2>
+            <p class="section-count"><strong id="work-count">0</strong> <span>件作品</span></p>
           </div>
 
           <div class="collection-toolbar">
             <div class="filter-list" id="filters" role="group" aria-label="按作品类别筛选"></div>
             <label class="search-box">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <span class="visually-hidden">搜索参赛者或作品</span>
-              <input id="search" type="search" placeholder="搜索姓名、作品…" autocomplete="off" />
+              <span class="visually-hidden">搜索作品名、作者或院系</span>
+              <input id="search" type="search" placeholder="搜索作品名、作者或院系" autocomplete="off" />
               <kbd>/</kbd>
             </label>
           </div>
 
-          <p class="sample-notice">当前内容为演示示例，正式上线前请在 <code>data.js</code> 中替换为实际参赛资料。</p>
+          <p class="sample-notice">当前展示的是示例作品。</p>
           <div class="results-note" id="results-note" aria-live="polite"></div>
           <div class="works-grid" id="works-grid"></div>
           <div class="empty-state" id="empty-state" hidden>
             <span aria-hidden="true">⌕</span>
-            <p>没有找到符合条件的作品</p>
+            <p>未找到符合条件的作品</p>
             <button type="button" class="text-link" data-action="reset-filters">清除筛选</button>
           </div>
-        </section>
-
-        <section class="closing-note">
-          <span class="closing-mark" aria-hidden="true">“</span>
-          <p>作品的终点不是展墙，<br />而是另一个人心里的<span>回声。</span></p>
-          <span class="closing-rule"></span>
-          <small>红岩铸魂-3D文创季</small>
         </section>
       </div>
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="./" aria-label="红岩铸魂-3D文创季首页">
+      <a class="brand footer-brand" href="./" aria-label="红岩铸魂——3D文创季首页">
         <span class="brand-mark" aria-hidden="true">岩</span>
         <span class="brand-copy"><strong>红岩铸魂</strong><small>3D文创季</small></span>
       </a>
-      <span class="footer-center">让故事被看见，让创作有回响。</span>
       <span class="footer-year">重庆 · 2026</span>
       <a class="footer-year" href="admin.html">管理员入口</a>
     </footer>
@@ -165,41 +145,35 @@
       <form method="dialog">
         <button class="dialog-close" aria-label="关闭二维码弹窗">×</button>
       </form>
-      <p class="eyebrow">A STORY, ONE SCAN AWAY</p>
-      <h2 id="qr-title">带走这份创作</h2>
+      <h2 id="qr-title">作品二维码</h2>
       <p class="qr-person" id="qr-person"></p>
       <div class="qr-code-frame"><div id="qr-code"></div></div>
-      <p class="qr-hint">扫码，走进创作者的作品故事</p>
+      <p class="qr-hint">扫码查看作品详情。</p>
       <a id="qr-download" class="button button-dark" download="hongyan-qr.png">下载二维码 <span aria-hidden="true">↓</span></a>
       <p class="qr-error" id="qr-error" role="status" hidden></p>
     </dialog>
 
     <dialog class="entry-dialog" id="entry-dialog" aria-labelledby="entry-title">
       <div class="entry-dialog-content">
-        <p class="eyebrow">WELCOME TO HONGYAN</p>
-        <h2 id="entry-title">欢迎进入红岩铸魂-3D文创季</h2>
-        <p class="entry-intro" id="entry-intro">请选择访问方式，开始浏览青年创作。</p>
+        <h2 id="entry-title">红岩铸魂——3D文创季</h2>
 
         <div class="entry-choices" id="entry-choices">
           <button class="entry-choice entry-choice-primary" id="guest-entry" type="button">
-            <strong>游客登录 <span aria-hidden="true">→</span></strong>
-            <small>直接进入网页观看作品</small>
+            <strong>参观展览 <span aria-hidden="true">→</span></strong>
           </button>
           <button class="entry-choice" id="admin-entry" type="button">
             <strong>管理员登录 <span aria-hidden="true">→</span></strong>
-            <small>使用 Supabase 已授权账号</small>
           </button>
         </div>
 
         <form class="entry-admin-form" id="entry-admin-form" hidden>
           <button class="entry-back" id="entry-back" type="button">← 返回选择</button>
+          <p class="entry-intro">请使用已获授权的账号登录</p>
           <label>管理员邮箱<input name="email" type="email" autocomplete="username" required /></label>
           <label>登录密码<input name="password" type="password" autocomplete="current-password" required /></label>
           <button class="button button-dark" id="entry-admin-submit" type="submit">登录管理后台 <span aria-hidden="true">→</span></button>
           <p class="entry-message" id="entry-message" role="status" aria-live="polite"></p>
         </form>
-
-        <p class="entry-note">管理员账号需要在 Supabase Authentication 中创建，并加入 <code>public.admin_users</code> 授权表。</p>
       </div>
     </dialog>
 

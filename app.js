@@ -14,7 +14,6 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
   const entryChoices = document.getElementById("entry-choices");
   const entryAdminForm = document.getElementById("entry-admin-form");
   const entryMessage = document.getElementById("entry-message");
-  const entryIntro = document.getElementById("entry-intro");
   const entryAdminSubmit = document.getElementById("entry-admin-submit");
   const entryRoleKey = "hongyan-entry-role";
   const ratingStorageKey = "hongyan-work-ratings-v1";
@@ -107,7 +106,7 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
   };
 
   const prepareElasticText = (root = document) => {
-    root.querySelectorAll(".site-header a, .site-nav a, .header-note, .text-link, .card-link, .footer-year, .brand, .button, .filter-chip, .entry-choice, .entry-back, .qr-mini, .detail-breadcrumb a, .detail-footer a").forEach((element) => {
+    root.querySelectorAll(".site-header a, .site-nav a, .text-link, .card-link, .footer-year, .brand, .button, .filter-chip, .entry-choice, .entry-back, .qr-mini, .detail-breadcrumb a, .detail-footer a").forEach((element) => {
       element.classList.add("elastic-click");
       element.setAttribute("data-elastic-click", "true");
     });
@@ -172,7 +171,6 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
   const showAdminEntry = () => {
     entryChoices.hidden = true;
     entryAdminForm.hidden = false;
-    entryIntro.textContent = "请输入 Supabase 中已创建并获管理员授权的账号。";
     setEntryMessage("");
     entryAdminForm.elements.email.focus();
   };
@@ -180,7 +178,6 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
   const showEntryChoices = () => {
     entryChoices.hidden = false;
     entryAdminForm.hidden = true;
-    entryIntro.textContent = "请选择访问方式，开始浏览青年创作。";
     entryAdminForm.reset();
     setEntryMessage("");
   };
@@ -317,12 +314,12 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
               <div class="card-person">
                 <span class="avatar ${escapeHtml(person.accent)}" aria-hidden="true">${escapeHtml(person.name.slice(0, 1))}</span>
                 <div><h3>${escapeHtml(person.name)}</h3><span>${escapeHtml(person.department)} <i>·</i> ${escapeHtml(person.studentId)}</span></div>
-                <button class="qr-mini" type="button" data-action="qr" data-id="${escapeHtml(person.id)}" aria-label="查看${escapeHtml(person.name)}的专属二维码" title="专属二维码">▦</button>
+                <button class="qr-mini" type="button" data-action="qr" data-id="${escapeHtml(person.id)}" aria-label="查看${escapeHtml(person.title)}的二维码" title="作品二维码">▦</button>
               </div>
               <h4>${escapeHtml(person.title)}</h4>
               ${renderRating(person)}
               <p class="card-description">${escapeHtml(person.description)}</p>
-              <a class="card-link" href="?id=${encodeURIComponent(person.id)}">走进作品 <span aria-hidden="true">↗</span></a>
+              <a class="card-link" href="?id=${encodeURIComponent(person.id)}">查看作品 <span aria-hidden="true">↗</span></a>
             </div>
           </article>`,
       )
@@ -331,33 +328,29 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     preparePhotoReveal(grid);
     prepareElasticText(document);
 
-    resultsNote.textContent = query || selectedCategory !== "全部作品" ? `找到 ${visible.length} 件作品` : "";
+    resultsNote.textContent = query || selectedCategory !== "全部作品" ? `${visible.length} 件作品` : "";
     emptyState.hidden = visible.length > 0;
   };
 
   const renderHome = () => {
-    document.title = "红岩铸魂-3D文创季";
     document.body.classList.remove("is-detail");
     app.classList.remove("detail-view");
     document.querySelector(".sample-notice").hidden = isSupabaseConfigured();
     search.value = "";
-    document.getElementById("participant-count").textContent = String(participants.length).padStart(2, "0");
-    const heroLabel = document.querySelector(".hero-art-label span:last-child");
-    if (heroLabel) heroLabel.textContent = `NO. 01 — ${String(participants.length).padStart(2, "0")}`;
+    document.getElementById("work-count").textContent = participants.length;
     renderFilters();
     renderCards();
   };
 
   const renderDetail = (person) => {
-    document.title = `${person.name} · ${person.title} — 红岩铸魂-3D文创季`;
     document.body.classList.add("is-detail");
     app.classList.add("detail-view");
     app.innerHTML = `
-      <nav class="detail-breadcrumb" aria-label="面包屑导航"><a href="./">作品档案</a><span>/</span><span>${escapeHtml(person.name)}</span></nav>
+      <nav class="detail-breadcrumb" aria-label="面包屑导航"><a href="./">首页</a><span>/</span><span>${escapeHtml(person.name)}</span></nav>
       <section class="detail-hero">
         <div class="detail-copy">
-          <p class="eyebrow"><span>作品档案</span><i></i>${escapeHtml(person.category)}</p>
-          <p class="detail-quote">“${escapeHtml(person.quote)}”</p>
+          <p class="eyebrow">${escapeHtml(person.category)}</p>
+          <p class="detail-quote">${escapeHtml(person.quote)}</p>
           <h1>${escapeHtml(person.title)}</h1>
           <p class="detail-description">${escapeHtml(person.description)}</p>
           <div class="detail-meta"><span class="avatar ${escapeHtml(person.accent)}" aria-hidden="true">${escapeHtml(person.name.slice(0, 1))}</span><div><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.department)}　·　${escapeHtml(person.studentId)}</span></div></div>
@@ -369,10 +362,10 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
         </figure>
       </section>
       <section class="story-section">
-        <div class="story-heading"><p class="eyebrow">BEHIND THE WORK <span>—</span> 创作手记</p><h2>每个故事，<br /><em>都从生活开始。</em></h2><button class="button button-outline" type="button" data-action="qr" data-id="${escapeHtml(person.id)}">查看专属二维码 <span aria-hidden="true">▦</span></button></div>
+        <div class="story-heading"><h2>创作手记</h2><button class="button button-outline" type="button" data-action="qr" data-id="${escapeHtml(person.id)}">查看二维码 <span aria-hidden="true">▦</span></button></div>
         <div class="story-content"><p class="story-lead">${escapeHtml(person.bio)}</p><span class="story-divider"></span><p>${escapeHtml(person.story)}</p><div class="story-signature"><span>创作者</span><strong>${escapeHtml(person.name)}</strong></div></div>
       </section>
-      <section class="detail-footer"><a href="./" class="text-link"><span aria-hidden="true">←</span> 返回全部作品</a><span>红岩铸魂-3D文创季</span><button class="text-link share-link" type="button" data-action="copy" data-id="${escapeHtml(person.id)}">复制作品链接 <span aria-hidden="true">↗</span></button></section>`;
+      <section class="detail-footer"><a href="./" class="text-link"><span aria-hidden="true">←</span> 返回首页</a><span>3D文创季</span><button class="text-link share-link" type="button" data-action="copy" data-id="${escapeHtml(person.id)}">复制作品链接 <span aria-hidden="true">↗</span></button></section>`;
     preparePhotoReveal(app);
     prepareElasticText(document);
   };
@@ -518,7 +511,6 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
         categories = ["全部作品", ...new Set(participants.map((person) => person.category))];
       } catch (error) {
         console.error("Could not load published participant records:", error);
-        document.querySelector(".intro-strip").hidden = true;
         app.innerHTML = `<section class="service-error" role="alert"><h1>作品资料暂时无法加载</h1><p>请稍后刷新页面，或联系网站管理员。</p><small>${escapeHtml(error.message)}</small></section>`;
         return;
       }
@@ -527,12 +519,14 @@ import { createSupabaseClient, fetchParticipants, isSupabaseConfigured } from ".
     const requestedId = new URLSearchParams(window.location.search).get("id");
     const requestedPerson = participants.find((person) => person.id === requestedId);
     if (requestedId && requestedPerson) {
-      document.querySelector(".site-nav").innerHTML = '<a href="./" class="nav-link">全部作品</a><a href="#app" class="nav-link is-active">创作者故事</a>';
-      document.querySelector(".header-note").setAttribute("href", "./#works");
+      document.querySelector(".site-nav").innerHTML = `
+        <a href="./" class="nav-link">首页</a>
+        <a href="./#works" class="nav-link">作品展示</a>
+        <a href="#app" class="nav-link is-active" aria-current="page">作品详情</a>`;
       renderDetail(requestedPerson);
     } else {
       renderHome();
-      if (requestedId) showToast("未找到这位创作者，已为你展示全部作品");
+      if (requestedId) showToast("未找到该作品，已为你展示全部作品");
     }
   };
 
