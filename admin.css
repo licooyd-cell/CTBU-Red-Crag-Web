@@ -16,6 +16,8 @@
 .admin-form input:focus, .admin-form textarea:focus, .admin-form select:focus { border-color: var(--red); }
 .admin-form input[type="file"] { padding: 7px; }
 .login-form .button { margin-top: 5px; }
+#login-message:empty { min-height: 0; margin: 0; }
+.login-card > .login-contact { margin: 12px 0 0; text-align: center; }
 .admin-message { min-height: 18px; margin: 8px 0 0; color: var(--red); font-size: 11px; line-height: 1.7; }
 .dashboard-toolbar { padding-bottom: 21px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: end; gap: 18px; }
 .dashboard-toolbar .eyebrow { margin-bottom: 10px; }
